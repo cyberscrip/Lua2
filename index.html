@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>HACKER BET RTP</title>
+<style>
+  body {
+    margin: 0; padding: 0;
+    background: #0a0a0a;
+    color: #fff;
+    font-family: system-ui, Arial, sans-serif;
+    overflow-x: hidden;
+  }
+  .header {
+    background: #000;
+    padding: 25px 10px 15px;
+    text-align: center;
+    border-bottom: 3px solid #00ff9d;
+    box-shadow: 0 0 30px #00ff9d;
+  }
+  .title {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: #ffd700;
+    text-shadow: 0 0 25px #ffd700, 0 0 50px #ff00ff;
+    animation: neonTitle 1.8s infinite alternate;
+  }
+  @keyframes neonTitle {
+    from { text-shadow: 0 0 20px #ffd700; }
+    to { text-shadow: 0 0 40px #ff00ff, 0 0 70px #00ff9d; }
+  }
+  .subtitle {
+    font-size: 15px;
+    letter-spacing: 3px;
+    color: #00ff9d;
+    margin-top: 8px;
+  }
+
+  /* LOGIN */
+  #login {
+    position: fixed; inset: 0; z-index: 999;
+    background: #000;
+    display: grid; place-items: center;
+  }
+  .box {
+    background: #111;
+    border: 2px solid #00ff9d;
+    border-radius: 16px;
+    padding: 30px 25px;
+    width: 90%;
+    max-width: 380px;
+    box-shadow: 0 0 40px #00ff9d;
+    text-align: center;
+  }
+  .login-title {
+    font-size: 22px;
+    font-weight: 900;
+    color: #ffd700;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px #ffd700;
+  }
+  input {
+    width: 100%;
+    padding: 14px;
+    font-size: 18px;
+    background: #1a1a1a;
+    border: 2px solid #00ff9d;
+    color: #fff;
+    border-radius: 8px;
+    margin-bottom: 15px;
+  }
+  button {
+    width: 100%;
+    padding: 14px;
+    font-size: 18px;
+    font-weight: 900;
+    background: #00ff9d;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  /* DASHBOARD */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+    padding: 20px;
+  }
+  .card {
+    background: #111;
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+    border: 1px solid #333;
+    position: relative;
+    overflow: hidden;
+  }
+  .card.hot {
+    border: 2px solid #00ff9d;
+    box-shadow: 0 0 30px #00ff9d, 0 0 50px rgba(0,255,157,0.8);
+    animation: neonPulse 1.6s infinite alternate;
+  }
+  @keyframes neonPulse {
+    from { box-shadow: 0 0 20px #00ff9d; }
+    to { box-shadow: 0 0 40px #00ff9d, 0 0 65px #00cc77; }
+  }
+  .name {
+    font-size: 15.5px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #fff;
+    text-shadow: 0 0 8px #00ff9d;
+  }
+  .bar-container {
+    height: 20px; background: #222; border-radius: 999px; overflow: hidden; margin: 8px 0;
+  }
+  .bar {
+    height: 100%; transition: width 0.5s;
+  }
+  .pct {
+    font-size: 19px;
+    font-weight: 900;
+  }
+  .low { color: #ff4444; }
+  .high { color: #00ff9d; }
+
+  .deposit-btn {
+    position: fixed;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #00ff9d;
+    color: #000;
+    padding: 13px 32px;
+    font-size: 16px;
+    font-weight: 900;
+    border: none;
+    border-radius: 30px;
+    box-shadow: 0 0 25px #00ff9d;
+    z-index: 100;
+  }
+
+  .toasts {
+    position: fixed;
+    left: 10px;
+    bottom: 80px;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .toast {
+    background: rgba(10,10,10,0.95);
+    border-left: 4px solid #00ff9d;
+    padding: 10px 14px;
+    font-size: 14px;
+    box-shadow: 0 0 15px rgba(0,255,157,0.6);
+    animation: toastIn 0.3s;
+  }
+  @keyframes toastIn { from { transform: translateX(-50px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="box">
+    <div class="login-title">HACKER BET RTP<br>ACESSO RESTRITO</div>
+    <input id="pw" type="password" placeholder="Digite a senha" autofocus>
+    <button onclick="tryEnter()">ENTRAR</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="app" style="display:none;">
+  <div class="header">
+    <div class="title">HACKER BET RTP</div>
+    <div class="subtitle">RTP AO VIVO • ACESSO RESTRITO • HACK MODE</div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <button onclick="window.open('https://63bb19.com/?id=394944864', '_blank')" class="deposit-btn">
+    DEPOSITAR AGORA
+  </button>
+
+  <div class="toasts" id="toasts"></div>
+</div>
+
+<script>
+// ====== 20 SENHAS ======
+const PASSWORDS = ["482917","905163","274680","631459","118742","790254","356901","642885","019374","508226","937140","265891","774203","420568","693017","851934","302776","986452","147690","559281"];
+
+function tryEnter() {
+  const pw = document.getElementById("pw").value.trim();
+  if (PASSWORDS.includes(pw)) {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("app").style.display = "block";
+  } else {
+    alert("Senha inválida.");
+  }
+}
+
+// ====== SLOTS ======
+const JOGOS = [ /* sua lista completa */ 
+"Fishing Master-WG","Leopard Of Gold-WG","Candy party-WG","Super fruit Machine-WG",
+"Night Market-FC","Chinese New Year-FC","Grand Blue-FC",
+"Joker's Jewels-PP","Big Bass Splash-PP","Gates Of Olympus-PP","Gold Party-PP",
+"Sugar Rush-PP","Big Bass Bonanza-PP","Big bass Bonanza 1000-PP","Bigger Bass Splash-PP",
+"Angel vs Sinner-PP","Sweet Bonanza 1000-PP","Raging Waterfall Megaways-PP",
+"Big Bass Floats My Boat-PP","Mustang Gold Megaways-PP","Big Bass Halloween-PP",
+"Starlight Princess Pachi-PP","Diamond Strike-PP","Wild Gladiators-PP",
+"Sweet Bonanza Xmas-PP","Fire Strike-PP","Sweet Bonanza-PP","5 Lions Megaways-PP",
+"Hot Fiesta-PP","Wild Booster-PP","Hot to Burn-PP","Crash patrol-PP",
+"Fortune Tiger-PG","Fortune Rabbit-PG","Fortune Ox-PG","Fortune Snake-PG",
+"Fortune Dragon-PG","Fortune Mouse-PG","Wild Bandito-PG","Cash Mania-PG",
+"Dragon Tiger Luck-PG","Jungle Delight-PG","Ganesha Fortune-PG","Double Fortune-PG",
+"Lucky Piggy-PG","Mahjong Ways 2-PG","Mahjong Ways-PG","Bikini Paradise-PG",
+"Ways Of The Qilin-PG","Circus Delight-PG","Geisha Revenge-PG","Chocolate Deluxe-PG",
+"Shark Hunter-PG"
+];
+
+function gerarRTP(nome) {
+  let hash = 0;
+  for (let i = 0; i < nome.length; i++) {
+    hash = nome.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  return 55 + Math.abs(hash) % 45; // 55% até 99%
+}
+
+function renderGrid() {
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  JOGOS.forEach(nome => {
+    const rtp = gerarRTP(nome);
+    const isHot = rtp >= 85;
+    const isLow = rtp < 70;
+
+    const card = document.createElement("div");
+    card.className = `card ${isHot ? 'hot' : ''}`;
+    card.innerHTML = `
+      <div class="name">${nome}</div>
+      <div class="bar-container">
+        <div class="bar" style="width:${rtp}%; background: ${isLow ? '#ff4444' : '#00ff9d'}"></div>
+      </div>
+      <div class="pct \( {isLow ? 'low' : 'high'}"> \){rtp}%</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+renderGrid();
+setInterval(renderGrid, 120000); // atualiza a cada 2 minutos
+
+// ====== TOASTS RÁPIDOS E VARIADOS ======
+const IDS_BASE = [394944865,394944870,394944872,394944880,394944885,394944890,394944895,394944900,394944910,394944915,394944920,394944930,726382853,726382859,726382864,837291045,918374652,102938475,564738291,473829105];
+let toastCount = 0;
+
+function criarToast() {
+  toastCount++;
+  const id = IDS_BASE[Math.floor(Math.random() * IDS_BASE.length)] + Math.floor(Math.random() * 30);
+  const valor = 180 + Math.floor(Math.random() * 3200);
+  const acao = Math.random() > 0.5 ? "Retirou" : "Ganhou";
+
+  const t = document.createElement("div");
+  t.className = "toast";
+  t.innerHTML = `ID ${id} ${acao} BRL ${valor}`;
+  document.getElementById("toasts").prepend(t);
+
+  if (toastCount > 8) {
+    const old = document.querySelectorAll(".toast");
+    if (old.length > 8) old[old.length-1].remove();
+  }
+
+  setTimeout(() => t.remove(), 7000);
+}
+
+setInterval(criarToast, 2800); // bem mais rápido
+// Primeiros toasts
+setTimeout(() => { for(let i=0; i<4; i++) criarToast(); }, 600);
+</script>
+</body>
+</html>
